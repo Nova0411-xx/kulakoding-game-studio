@@ -124,10 +124,15 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 /* ===== 9. EDUCATION & TIMELINE ===== */
 .edu{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .edu .ico{font-size:2.4rem;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid var(--line)}
-.timeline{position:relative;padding-left:34px;max-width:760px}
-.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
-.step{position:relative;margin-bottom:24px}
-.step::before{content:"";position:absolute;left:-33px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:var(--glow)}
+.timeline{position:relative;display:flex;flex-direction:column;gap:24px;max-width:900px;margin-inline:auto;padding:8px 0}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),rgba(0,234,255,.35),transparent)}
+.step{position:relative;width:calc(50% - 34px);margin:0}
+.step:nth-child(odd){align-self:flex-start;text-align:right}
+.step:nth-child(even){align-self:flex-end}
+.step::before{content:"";position:absolute;left:auto;right:-42px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:var(--glow);z-index:1}
+.step::after{content:"";position:absolute;right:-34px;top:33px;width:34px;height:2px;background:var(--line)}
+.step:nth-child(even)::before{left:-42px;right:auto}
+.step:nth-child(even)::after{left:-34px;right:auto}
 .step h3{font-size:1.02rem;margin-bottom:4px}
 .step span{font-size:.8rem;color:var(--accent)}
 
@@ -155,6 +160,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .avatar img{width:200px}
   #home{min-height:auto;padding-bottom:50px}
   section{padding:64px 0}
+}
+@media(max-width:700px){
+  .timeline{padding-left:34px;gap:18px}
+  .timeline::before{left:9px;transform:none}
+  .step,.step:nth-child(odd),.step:nth-child(even){width:100%;align-self:stretch;text-align:left}
+  .step::before,.step:nth-child(even)::before{left:-33px;right:auto}
+  .step::after,.step:nth-child(even)::after{display:none}
 }
 @media(max-width:420px){.projects{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}#cyber-bg{opacity:.4}}
