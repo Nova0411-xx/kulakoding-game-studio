@@ -95,22 +95,25 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .filters button{padding:8px 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit;transition:.3s}
 .filters button:hover,.filters button.active{color:#04121c;background:var(--accent);border-color:var(--accent);box-shadow:var(--glow)}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
 .project{display:flex;flex-direction:column;gap:12px;padding:0;overflow:hidden}
 .project[data-cat="game"]{grid-column:1/-1}
-.project[data-cat="game"] .thumb{height:clamp(360px,48vw,560px);aspect-ratio:auto}
-.project .body{padding:0 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.thumb{aspect-ratio:16/10;background:#000;border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--muted);text-align:center;padding:14px}
-.thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.project[data-cat="game"] .thumb{height:clamp(360px,45vw,540px);aspect-ratio:auto}
+.project .body{padding:4px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.project .body h3{line-height:1.35}
+.project .body>p{max-width:65ch}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px}
+.thumb{aspect-ratio:16/10;background:#05080d;border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--muted);text-align:center;padding:14px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;border-radius:8px}
 .thumb iframe{width:100%;height:100%;border:0}
 .thumb.web{background:linear-gradient(135deg,#0a2015,#073d27);color:var(--accent);font-family:'Orbitron',sans-serif}
 .thumb.empty{border-style:dashed;background:transparent}
-.tag{font-size:.74rem;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--accent);display:inline-block;margin:0 6px 6px 0}
+.tag{font-size:.74rem;padding:3px 12px;border-radius:99px;border:1px solid var(--line);color:var(--accent);display:inline-block;margin:0}
 .project.hide{display:none}
 .project.show{animation:pop .45s ease}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
-.project .actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.project .btn{padding:8px 18px;font-size:.85rem}
+.project .actions{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:4px}
+.project .btn{padding:8px 18px;font-size:.85rem;min-height:40px}
 
 /* ===== 8. PROJECT DETAILS ===== */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
@@ -179,7 +182,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .detail-grid{grid-template-columns:1fr;gap:38px}
   .detail:nth-child(odd)::after,.detail:nth-child(even)::after{content:"↓";left:50%;right:auto;top:auto;bottom:-34px;transform:translateX(-50%)}
 }
-@media(max-width:420px){.projects{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
+@media(max-width:640px){.projects{grid-template-columns:1fr}}
+@media(max-width:420px){.btn{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}#cyber-bg{opacity:.4}}
 </style>
 </head>
@@ -278,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         </div>
         <div class="body">
           <h3 data-i18n="abcTitle">Ayo Mengenal Huruf ABC</h3>
-          <div><span class="tag">Game</span><span class="tag">Scratch</span></div>
+          <div class="project-tags"><span class="tag">Game</span><span class="tag">Scratch</span></div>
           <p class="muted" data-i18n="abcDescription">Game edukasi interaktif untuk mengenal huruf alfabet. Mainkan langsung di sini.</p>
           <div class="actions">
             <button class="btn primary" data-detail="abc" data-i18n="viewDetail">Lihat Detail</button>
@@ -293,7 +297,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         </div>
         <div class="body">
           <h3>Personal Portfolio Website</h3>
-          <div><span class="tag">Web</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <div class="project-tags"><span class="tag">Web</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
           <p class="muted" data-i18n="portfolioDescription">Website yang sedang Anda lihat ini: tempat memperkenalkan diri dan mendokumentasikan karya.</p>
           <div class="actions"><button class="btn primary" data-detail="portfolio" data-i18n="viewDetail">Lihat Detail</button></div>
         </div>
@@ -303,7 +307,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <div class="thumb empty" data-i18n="nextSlot">Slot proyek berikutnya</div>
         <div class="body">
           <h3 data-i18n="comingSoon">Coming Soon</h3>
-          <div><span class="tag">Other</span></div>
+          <div class="project-tags"><span class="tag">Other</span></div>
           <p class="muted" data-i18n="comingSoonText">Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.</p>
         </div>
       </article>
