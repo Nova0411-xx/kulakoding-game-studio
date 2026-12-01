@@ -122,7 +122,8 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .detail-grid.fade{animation:pop .4s ease}
 
 /* ===== 9. EDUCATION & TIMELINE ===== */
-.edu{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+#education .title{text-align:center}
+.edu{display:flex;justify-content:center;gap:22px;align-items:center;flex-wrap:wrap;width:min(100%,640px);margin-inline:auto;text-align:center}
 .edu .ico{font-size:2.4rem;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid var(--line)}
 .timeline{position:relative;display:flex;flex-direction:column;gap:24px;max-width:900px;margin-inline:auto;padding:8px 0}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),rgba(0,234,255,.35),transparent)}
