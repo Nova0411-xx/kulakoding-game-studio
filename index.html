@@ -85,7 +85,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 /* ===== 6. SKILLS ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
 .skill h3{display:flex;justify-content:space-between;font-size:1rem;margin-bottom:4px}
-.skill h3 em{font-style:normal;font-size:.78rem;color:var(--accent);font-weight:400}
+.skill h3 em{font-style:normal;font-size:.9rem;color:var(--accent);font-weight:600}
 .skill small{color:var(--muted);display:block;margin-bottom:12px}
 .bar{height:8px;border-radius:99px;background:rgba(155,168,189,.2);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#15803d,var(--accent));box-shadow:var(--glow);transition:width 1.3s ease}
@@ -544,8 +544,8 @@ const langBtn = $("#langBtn");
 function renderSkills(){
   $("#skillGrid").innerHTML = SKILLS[currentLang].map(s => `
     <div class="card skill reveal">
-      <h3>${s.n}<em>${s.l}</em></h3><small>${s.d}</small>
-      <div class="bar" role="progressbar" aria-valuenow="${s.lv}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.n}"><i data-w="${s.lv}"></i></div>
+      <h3>${s.n}<em>${s.lv}%</em></h3><small>${s.d}</small>
+      <div class="bar" role="progressbar" aria-valuenow="${s.lv}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${s.lv}%" aria-label="${s.n}"><i data-w="${s.lv}"></i></div>
     </div>`).join("");
   $$("#skillGrid .reveal").forEach(el => io.observe(el));
 }
