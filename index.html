@@ -136,6 +136,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .edu{display:flex;justify-content:center;gap:22px;align-items:center;flex-wrap:wrap;width:min(100%,640px);margin-inline:auto;text-align:center}
 .edu .ico{font-size:2.4rem;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid var(--line)}
 .cert-empty{display:grid;place-items:center;min-height:150px;text-align:center;border-style:dashed;color:var(--muted)}
+#experience .experience-item{max-width:640px;margin-inline:auto;text-align:center}
 .timeline{position:relative;display:flex;flex-direction:column;gap:24px;max-width:900px;margin-inline:auto;padding:8px 0}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),rgba(0,234,255,.35),transparent)}
 .step{position:relative;width:calc(50% - 34px);margin:0}
@@ -329,8 +330,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <section id="experience">
   <div class="wrap">
     <h2 class="title reveal" data-i18n="experienceTitle">Pengalaman &amp; Aktivitas</h2>
-    <div class="card cert-empty reveal">
-      <p data-i18n="experienceEmpty">Belum ada pengalaman atau aktivitas untuk ditampilkan.</p>
+    <div class="card experience-item reveal">
+      <h3 data-i18n="experienceEntry">Menjadi siswa PPLG di SMKN 2 Banjarmasin</h3>
     </div>
   </div>
 </section>
@@ -504,7 +505,7 @@ const I18N = {
     comingSoonText:"Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.",
     detailsSub:"Pilih proyek untuk membaca proses di baliknya.",
     experienceTitle:"Pengalaman & Aktivitas",
-    experienceEmpty:"Belum ada pengalaman atau aktivitas untuk ditampilkan.",
+    experienceEntry:"Menjadi siswa PPLG di SMKN 2 Banjarmasin",
     educationProgram:"Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)", gradeTen:"Siswa Kelas X",
     certificatesEmpty:"Belum ada sertifikat untuk ditampilkan.",
     journeyTitle:"Perjalanan Belajar Saya", journeySub:"Perjalanan belajar saya selama kelas X.",
@@ -542,7 +543,7 @@ const I18N = {
     comingSoonText:"A place for my next project. It will be filled after the project is complete.",
     detailsSub:"Choose a project to read about the process behind it.",
     experienceTitle:"Experience & Activities",
-    experienceEmpty:"No experience or activities to display yet.",
+    experienceEntry:"Studying PPLG at SMKN 2 Banjarmasin",
     educationProgram:"Software and Game Development Program (PPLG)", gradeTen:"Grade 10 Student",
     certificatesEmpty:"No certificates to display yet.",
     journeyTitle:"My Learning Journey", journeySub:"My learning journey during Grade 10.",
