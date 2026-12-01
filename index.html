@@ -132,6 +132,9 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 #education .title{text-align:center}
 .edu{display:flex;justify-content:center;gap:22px;align-items:center;flex-wrap:wrap;width:min(100%,640px);margin-inline:auto;text-align:center}
 .edu .ico{font-size:2.4rem;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:rgba(34,197,94,.12);border:1px solid var(--line)}
+.activity-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.activity-icon{font:600 1.35rem 'Orbitron',sans-serif;color:var(--accent);text-shadow:var(--glow)}
+.cert-empty{display:grid;place-items:center;min-height:150px;text-align:center;border-style:dashed;color:var(--muted)}
 .timeline{position:relative;display:flex;flex-direction:column;gap:24px;max-width:900px;margin-inline:auto;padding:8px 0}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--accent),rgba(0,234,255,.35),transparent)}
 .step{position:relative;width:calc(50% - 34px);margin:0}
@@ -195,7 +198,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
       <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
       <li><a href="#details" data-i18n="navDetails">Details</a></li>
+      <li><a href="#experience" data-i18n="navExperience">Experience</a></li>
       <li><a href="#education" data-i18n="navEducation">Education</a></li>
+      <li><a href="#certificates" data-i18n="navCertificates">Certificates</a></li>
       <li><a href="#journey" data-i18n="navJourney">Journey</a></li>
       <li><a href="#contact" data-i18n="navContact">Contact</a></li>
     </ul>
@@ -318,7 +323,35 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<!-- ===== 6. EDUCATION ===== -->
+<!-- ===== 6. EXPERIENCE & ACTIVITIES ===== -->
+<section id="experience">
+  <div class="wrap">
+    <h2 class="title reveal" data-i18n="experienceTitle">Pengalaman &amp; Aktivitas</h2>
+    <p class="sub reveal" data-i18n="experienceSub">Beberapa proyek dan hal yang saya pelajari selama menempuh PPLG.</p>
+    <div class="grid">
+      <article class="card activity-card reveal">
+        <div class="activity-icon" aria-hidden="true">&lt;/&gt;</div>
+        <h3 data-i18n="activityScratchTitle">Membuat Game dengan Scratch</h3>
+        <p class="muted" data-i18n="activityScratchText">Membuat game edukasi Ayo Mengenal Huruf ABC menggunakan pemrograman berbasis blok.</p>
+        <span class="tag">Scratch</span>
+      </article>
+      <article class="card activity-card reveal">
+        <div class="activity-icon" aria-hidden="true">{ }</div>
+        <h3 data-i18n="activityWebTitle">Mengembangkan Website Portfolio</h3>
+        <p class="muted" data-i18n="activityWebText">Membangun website portfolio menggunakan HTML, CSS, dan JavaScript.</p>
+        <span class="tag">HTML · CSS · JavaScript</span>
+      </article>
+      <article class="card activity-card reveal">
+        <div class="activity-icon" aria-hidden="true">⌘</div>
+        <h3 data-i18n="activityLearningTitle">Belajar Dasar PPLG</h3>
+        <p class="muted" data-i18n="activityLearningText">Mempelajari logika pemrograman, berpikir komputasional, dan dasar pengembangan web serta game.</p>
+        <span class="tag">PPLG</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. EDUCATION ===== -->
 <section id="education">
   <div class="wrap">
     <h2 class="title reveal" data-i18n="navEducation">Education</h2>
@@ -333,7 +366,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<!-- ===== 7. LEARNING JOURNEY ===== -->
+<!-- ===== 8. CERTIFICATES ===== -->
+<section id="certificates">
+  <div class="wrap">
+    <h2 class="title reveal" data-i18n="navCertificates">Sertifikat</h2>
+    <div class="card cert-empty reveal">
+      <p data-i18n="certificatesEmpty">Belum ada sertifikat untuk ditampilkan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. LEARNING JOURNEY ===== -->
 <section id="journey">
   <div class="wrap">
     <h2 class="title reveal" data-i18n="journeyTitle">My Learning Journey</h2>
@@ -347,7 +390,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<!-- ===== 8. CONTACT ===== -->
+<!-- ===== 10. CONTACT ===== -->
 <section id="contact">
   <div class="wrap contact">
     <h2 class="title reveal" data-i18n="navContact">Contact</h2>
@@ -361,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 </section>
 </main>
 
-<!-- ===== 9. FOOTER ===== -->
+<!-- ===== 11. FOOTER ===== -->
 <footer>
   <div class="wrap foot">
     <span data-i18n="copyright">© 2026 Nova Ridho Emeraldy. All rights reserved.</span>
@@ -454,7 +497,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const I18N = {
   id:{
     navHome:"Beranda", navAbout:"Tentang", navSkills:"Kemampuan", navProjects:"Proyek",
-    navDetails:"Detail", navEducation:"Pendidikan", navJourney:"Perjalanan", navContact:"Kontak",
+    navDetails:"Detail", navExperience:"Pengalaman", navEducation:"Pendidikan",
+    navCertificates:"Sertifikat", navJourney:"Perjalanan", navContact:"Kontak",
     themeAria:"Ganti tema", menuAria:"Buka menu", langAria:"Ganti ke bahasa Inggris",
     badge:"Siswa Kelas X PPLG · SMKN 2 Banjarmasin",
     heroText:"Halo! Saya siswa PPLG yang sedang belajar membangun website dan game dari nol. Di sini saya mendokumentasikan proses belajar dan karya-karya saya.",
@@ -475,7 +519,16 @@ const I18N = {
     nextSlot:"Slot proyek berikutnya", comingSoon:"Segera Hadir",
     comingSoonText:"Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.",
     detailsSub:"Pilih proyek untuk membaca proses di baliknya.",
+    experienceTitle:"Pengalaman & Aktivitas",
+    experienceSub:"Beberapa proyek dan hal yang saya pelajari selama menempuh PPLG.",
+    activityScratchTitle:"Membuat Game dengan Scratch",
+    activityScratchText:"Membuat game edukasi Ayo Mengenal Huruf ABC menggunakan pemrograman berbasis blok.",
+    activityWebTitle:"Mengembangkan Website Portfolio",
+    activityWebText:"Membangun website portfolio menggunakan HTML, CSS, dan JavaScript.",
+    activityLearningTitle:"Belajar Dasar PPLG",
+    activityLearningText:"Mempelajari logika pemrograman, berpikir komputasional, dan dasar pengembangan web serta game.",
     educationProgram:"Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)", gradeTen:"Siswa Kelas X",
+    certificatesEmpty:"Belum ada sertifikat untuk ditampilkan.",
     journeyTitle:"Perjalanan Belajar Saya", journeySub:"Perjalanan belajar saya selama kelas X.",
     step1:"Tahap 1", step1Title:"Mengenal dunia PPLG", step1Text:"Belajar dasar logika pemrograman dan cara berpikir komputasional.",
     step2:"Tahap 2", step2Title:"Belajar lewat Scratch", step2Text:"Latihan membuat alur program dengan blok, lalu membuat game Ayo Mengenal Huruf ABC.",
@@ -488,7 +541,8 @@ const I18N = {
   },
   en:{
     navHome:"Home", navAbout:"About", navSkills:"Skills", navProjects:"Projects",
-    navDetails:"Details", navEducation:"Education", navJourney:"Journey", navContact:"Contact",
+    navDetails:"Details", navExperience:"Experience", navEducation:"Education",
+    navCertificates:"Certificates", navJourney:"Journey", navContact:"Contact",
     themeAria:"Switch theme", menuAria:"Open menu", langAria:"Switch to Indonesian",
     badge:"Grade 10 PPLG Student · SMKN 2 Banjarmasin",
     heroText:"Hi! I am a PPLG student learning to build websites and games from scratch. Here, I document my learning process and projects.",
@@ -509,7 +563,16 @@ const I18N = {
     nextSlot:"Next project slot", comingSoon:"Coming Soon",
     comingSoonText:"A place for my next project. It will be filled after the project is complete.",
     detailsSub:"Choose a project to read about the process behind it.",
+    experienceTitle:"Experience & Activities",
+    experienceSub:"A few projects and things I have learned while studying PPLG.",
+    activityScratchTitle:"Creating a Game with Scratch",
+    activityScratchText:"Created the ABC learning game using block-based programming.",
+    activityWebTitle:"Building a Portfolio Website",
+    activityWebText:"Built a portfolio website using HTML, CSS, and JavaScript.",
+    activityLearningTitle:"Learning PPLG Fundamentals",
+    activityLearningText:"Studied programming logic, computational thinking, and the basics of web and game development.",
     educationProgram:"Software and Game Development Program (PPLG)", gradeTen:"Grade 10 Student",
+    certificatesEmpty:"No certificates to display yet.",
     journeyTitle:"My Learning Journey", journeySub:"My learning journey during Grade 10.",
     step1:"Stage 1", step1Title:"Discovering PPLG", step1Text:"Learning the basics of programming logic and computational thinking.",
     step2:"Stage 2", step2Title:"Learning with Scratch", step2Text:"Practicing program flows with blocks, then creating the ABC learning game.",
