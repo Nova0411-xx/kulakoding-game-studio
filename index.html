@@ -187,7 +187,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       </div>
     </div>
     <div class="avatar">
-      <img src="foto-nova.jpeg.jpeg" alt="Foto Nova Ridho Emeraldy">
+      <img src="foto-nova.jpeg.jpeg" alt="Foto Nova Ridho Emeraldy" id="avatarImage">
     </div>
   </div>
 </section>
@@ -195,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 2. ABOUT ===== -->
 <section id="about">
   <div class="wrap">
-    <h2 class="title reveal" data-i18n="navAbout">About Me</h2>
+    <h2 class="title reveal" data-i18n="aboutTitle">About Me</h2>
     <div class="about">
       <div class="card reveal">
         <p data-i18n="about1">Saya Nova Ridho Emeraldy, siswa kelas X jurusan Pengembangan Perangkat Lunak dan Gim di SMKN 2 Banjarmasin. Saya suka melihat ide berubah menjadi sesuatu yang bisa dicoba orang lain, entah itu halaman web atau game sederhana.</p>
@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 3. SKILLS ===== -->
 <section id="skills">
   <div class="wrap">
-    <h2 class="title reveal">Skills</h2>
+    <h2 class="title reveal" data-i18n="navSkills">Skills</h2>
     <div class="grid" id="skillGrid"><!-- diisi oleh JavaScript (lihat array SKILLS) --></div>
   </div>
 </section>
@@ -224,27 +224,27 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 4. PROJECTS ===== -->
 <section id="projects">
   <div class="wrap">
-    <h2 class="title reveal">My Projects</h2>
-    <p class="sub reveal">Karya yang sudah saya buat selama belajar di PPLG.</p>
-    <div class="filters reveal" role="group" aria-label="Filter proyek">
-      <button class="active" data-filter="all">All</button>
-      <button data-filter="game">Game</button>
-      <button data-filter="web">Web</button>
-      <button data-filter="other">Other</button>
+    <h2 class="title reveal" data-i18n="projectsTitle">My Projects</h2>
+    <p class="sub reveal" data-i18n="projectsSub">Karya yang sudah saya buat selama belajar di PPLG.</p>
+    <div class="filters reveal" role="group" aria-label="Filter proyek" data-i18n-aria="filterAria">
+      <button class="active" data-filter="all" data-i18n="filterAll">All</button>
+      <button data-filter="game" data-i18n="filterGame">Game</button>
+      <button data-filter="web" data-i18n="filterWeb">Web</button>
+      <button data-filter="other" data-i18n="filterOther">Other</button>
     </div>
     <div class="projects">
       <!-- Proyek 1: Scratch (bisa dimainkan langsung) -->
       <article class="card project" data-cat="game">
         <div class="thumb">
-          <iframe src="https://scratch.mit.edu/projects/1445228595/embed" title="Ayo Mengenal Huruf ABC (Scratch)" loading="lazy" allowtransparency="true" allowfullscreen></iframe>
+          <iframe src="https://scratch.mit.edu/projects/1445228595/embed" title="Ayo Mengenal Huruf ABC (Scratch)" loading="lazy" allowtransparency="true" allowfullscreen id="scratchFrame"></iframe>
         </div>
         <div class="body">
-          <h3>Ayo Mengenal Huruf ABC</h3>
+          <h3 data-i18n="abcTitle">Ayo Mengenal Huruf ABC</h3>
           <div><span class="tag">Game</span><span class="tag">Scratch</span></div>
-          <p class="muted">Game edukasi interaktif untuk mengenal huruf alfabet. Mainkan langsung di sini.</p>
+          <p class="muted" data-i18n="abcDescription">Game edukasi interaktif untuk mengenal huruf alfabet. Mainkan langsung di sini.</p>
           <div class="actions">
-            <button class="btn primary" data-detail="abc">Lihat Detail</button>
-            <a class="btn" href="https://scratch.mit.edu/projects/1445228595/" target="_blank" rel="noopener">Buka di Scratch</a>
+            <button class="btn primary" data-detail="abc" data-i18n="viewDetail">Lihat Detail</button>
+            <a class="btn" href="https://scratch.mit.edu/projects/1445228595/" target="_blank" rel="noopener" data-i18n="openScratch">Buka di Scratch</a>
           </div>
         </div>
       </article>
@@ -254,17 +254,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <div class="body">
           <h3>Personal Portfolio Website</h3>
           <div><span class="tag">Web</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-          <p class="muted">Website yang sedang Anda lihat ini: tempat memperkenalkan diri dan mendokumentasikan karya.</p>
-          <div class="actions"><button class="btn primary" data-detail="portfolio">Lihat Detail</button></div>
+          <p class="muted" data-i18n="portfolioDescription">Website yang sedang Anda lihat ini: tempat memperkenalkan diri dan mendokumentasikan karya.</p>
+          <div class="actions"><button class="btn primary" data-detail="portfolio" data-i18n="viewDetail">Lihat Detail</button></div>
         </div>
       </article>
       <!-- Proyek 3: Slot kosong. Salin blok <article> ini untuk menambah proyek baru -->
       <article class="card project placeholder" data-cat="other">
-        <div class="thumb empty">Slot proyek berikutnya</div>
+        <div class="thumb empty" data-i18n="nextSlot">Slot proyek berikutnya</div>
         <div class="body">
-          <h3>Coming Soon</h3>
+          <h3 data-i18n="comingSoon">Coming Soon</h3>
           <div><span class="tag">Other</span></div>
-          <p class="muted">Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.</p>
+          <p class="muted" data-i18n="comingSoonText">Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.</p>
         </div>
       </article>
     </div>
@@ -274,8 +274,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 5. PROJECT DETAILS ===== -->
 <section id="details">
   <div class="wrap">
-    <h2 class="title reveal">Project Details</h2>
-    <p class="sub reveal">Pilih proyek untuk membaca proses di baliknya.</p>
+    <h2 class="title reveal" data-i18n="navDetails">Project Details</h2>
+    <p class="sub reveal" data-i18n="detailsSub">Pilih proyek untuk membaca proses di baliknya.</p>
     <div class="tabs reveal" id="tabs"></div>
     <div class="grid detail-grid" id="detailGrid"></div>
   </div>
@@ -284,13 +284,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 6. EDUCATION ===== -->
 <section id="education">
   <div class="wrap">
-    <h2 class="title reveal">Education</h2>
+    <h2 class="title reveal" data-i18n="navEducation">Education</h2>
     <div class="card edu reveal">
       <div class="ico">🎓</div>
       <div>
         <h3>SMKN 2 Banjarmasin</h3>
-        <p class="muted">Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)</p>
-        <p class="tag" style="margin-top:8px">Siswa Kelas X</p>
+        <p class="muted" data-i18n="educationProgram">Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)</p>
+        <p class="tag" style="margin-top:8px" data-i18n="gradeTen">Siswa Kelas X</p>
       </div>
     </div>
   </div>
@@ -299,13 +299,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 7. LEARNING JOURNEY ===== -->
 <section id="journey">
   <div class="wrap">
-    <h2 class="title reveal">My Learning Journey</h2>
-    <p class="sub reveal">Perjalanan belajar saya selama kelas X.</p>
+    <h2 class="title reveal" data-i18n="journeyTitle">My Learning Journey</h2>
+    <p class="sub reveal" data-i18n="journeySub">Perjalanan belajar saya selama kelas X.</p>
     <div class="timeline">
-      <div class="step card reveal"><span>Tahap 1</span><h3>Mengenal dunia PPLG</h3><p class="muted">Belajar dasar logika pemrograman dan cara berpikir komputasional.</p></div>
-      <div class="step card reveal"><span>Tahap 2</span><h3>Belajar lewat Scratch</h3><p class="muted">Latihan membuat alur program dengan blok, lalu membuat game Ayo Mengenal Huruf ABC.</p></div>
-      <div class="step card reveal"><span>Tahap 3</span><h3>Dasar web: HTML, CSS, JavaScript</h3><p class="muted">Latihan membuat struktur halaman, mengatur tampilan, dan menambah interaksi.</p></div>
-      <div class="step card reveal"><span>Tahap 4</span><h3>Membuat portfolio pribadi</h3><p class="muted">Menggabungkan semua yang dipelajari ke dalam satu website.</p></div>
+      <div class="step card reveal"><span data-i18n="step1">Tahap 1</span><h3 data-i18n="step1Title">Mengenal dunia PPLG</h3><p class="muted" data-i18n="step1Text">Belajar dasar logika pemrograman dan cara berpikir komputasional.</p></div>
+      <div class="step card reveal"><span data-i18n="step2">Tahap 2</span><h3 data-i18n="step2Title">Belajar lewat Scratch</h3><p class="muted" data-i18n="step2Text">Latihan membuat alur program dengan blok, lalu membuat game Ayo Mengenal Huruf ABC.</p></div>
+      <div class="step card reveal"><span data-i18n="step3">Tahap 3</span><h3 data-i18n="step3Title">Dasar web: HTML, CSS, JavaScript</h3><p class="muted" data-i18n="step3Text">Latihan membuat struktur halaman, mengatur tampilan, dan menambah interaksi.</p></div>
+      <div class="step card reveal"><span data-i18n="step4">Tahap 4</span><h3 data-i18n="step4Title">Membuat portfolio pribadi</h3><p class="muted" data-i18n="step4Text">Menggabungkan semua yang dipelajari ke dalam satu website.</p></div>
     </div>
   </div>
 </section>
@@ -313,8 +313,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 8. CONTACT ===== -->
 <section id="contact">
   <div class="wrap contact">
-    <h2 class="title reveal">Contact</h2>
-    <p class="sub reveal">Mau berdiskusi, memberi saran, atau sekadar menyapa? Hubungi saya lewat tombol di bawah.</p>
+    <h2 class="title reveal" data-i18n="navContact">Contact</h2>
+    <p class="sub reveal" data-i18n="contactText">Mau berdiskusi, memberi saran, atau sekadar menyapa? Hubungi saya lewat tombol di bawah.</p>
     <div class="cta reveal">
       <a class="btn primary" id="igBtn" href="#contact" target="_blank" rel="noopener">Instagram</a>
       <a class="btn placeholder" id="ghBtn" href="#contact" target="_blank" rel="noopener">GitHub</a>
@@ -327,8 +327,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <!-- ===== 9. FOOTER ===== -->
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Nova Ridho Emeraldy. All rights reserved.</span>
-    <button class="btn" id="toTop">Kembali ke atas ↑</button>
+    <span data-i18n="copyright">© 2026 Nova Ridho Emeraldy. All rights reserved.</span>
+    <button class="btn" id="toTop" data-i18n="toTop">Kembali ke atas ↑</button>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -342,42 +342,150 @@ const LINKS = {
 };
 
 /* Level skill (0-100). Angka dibuat realistis untuk siswa kelas X */
-const SKILLS = [
-  {n:"HTML", lv:60, l:"Cukup nyaman", d:"Menyusun struktur halaman"},
-  {n:"CSS", lv:50, l:"Berkembang", d:"Layout, warna, dan responsif dasar"},
-  {n:"JavaScript", lv:35, l:"Pemula", d:"Interaksi sederhana di halaman"},
-  {n:"Python", lv:30, l:"Pemula", d:"Masih mempelajari dasar sintaks"},
-  {n:"Scratch", lv:75, l:"Cukup baik", d:"Membuat game dan animasi blok"},
-  {n:"Game Design", lv:40, l:"Berkembang", d:"Merancang alur dan fitur game"},
-  {n:"Problem Solving", lv:50, l:"Berkembang", d:"Mencari dan memperbaiki error"},
-  {n:"Teamwork", lv:70, l:"Baik", d:"Berbagi tugas dan berdiskusi"}
-];
+const SKILLS = {
+  id:[
+    {n:"HTML", lv:60, l:"Cukup nyaman", d:"Menyusun struktur halaman"},
+    {n:"CSS", lv:50, l:"Berkembang", d:"Layout, warna, dan responsif dasar"},
+    {n:"JavaScript", lv:35, l:"Pemula", d:"Interaksi sederhana di halaman"},
+    {n:"Python", lv:30, l:"Pemula", d:"Masih mempelajari dasar sintaks"},
+    {n:"Scratch", lv:75, l:"Cukup baik", d:"Membuat game dan animasi blok"},
+    {n:"Game Design", lv:40, l:"Berkembang", d:"Merancang alur dan fitur game"},
+    {n:"Problem Solving", lv:50, l:"Berkembang", d:"Mencari dan memperbaiki error"},
+    {n:"Teamwork", lv:70, l:"Baik", d:"Berbagi tugas dan berdiskusi"}
+  ],
+  en:[
+    {n:"HTML", lv:60, l:"Comfortable", d:"Structuring web pages"},
+    {n:"CSS", lv:50, l:"Growing", d:"Basic layout, colors, and responsive design"},
+    {n:"JavaScript", lv:35, l:"Beginner", d:"Simple page interactions"},
+    {n:"Python", lv:30, l:"Beginner", d:"Learning basic syntax"},
+    {n:"Scratch", lv:75, l:"Good", d:"Creating games and block-based animations"},
+    {n:"Game Design", lv:40, l:"Growing", d:"Planning game flow and features"},
+    {n:"Problem Solving", lv:50, l:"Growing", d:"Finding and fixing errors"},
+    {n:"Teamwork", lv:70, l:"Good", d:"Sharing tasks and discussing ideas"}
+  ]
+};
 
 /* Data detail proyek */
 const DETAILS = {
-  abc: {name:"Ayo Mengenal Huruf ABC", data:[
-    ["Latar belakang","Huruf alfabet adalah dasar belajar membaca. Proyek ini dibuat untuk mencoba membuat media belajar yang menyenangkan."],
-    ["Tujuan","Membantu pengguna, terutama anak-anak, mengenal huruf ABC melalui permainan interaktif."],
-    ["Teknologi","Scratch (platform pemrograman visual berbasis blok)."],
-    ["Proses pengerjaan","Merancang ide, menyiapkan tampilan, menyusun blok program, lalu menguji dan memperbaiki game."],
-    ["Fitur utama","Game interaktif yang bisa dimainkan langsung di website lewat embed Scratch."],
-    ["Tantangan","Menyusun variabel, memperbaiki switch costume, dan membuat tombol mute/unmute,"],
-    ["Pembelajaran","Belajar alur logika program, event, dan pentingnya menguji proyek berulang kali."],
-    ["Kontribusi pembuat","Nova Ridho Emeraldy."]
-  ]},
-  portfolio: {name:"Personal Portfolio Website", data:[
-    ["Latar belakang","Butuh tempat untuk memperkenalkan diri dan mengumpulkan karya selama belajar di PPLG."],
-    ["Tujuan","Menampilkan profil, kemampuan, proyek, dan perjalanan belajar dalam satu website."],
-    ["Teknologi","HTML, CSS, dan JavaScript murni dalam satu file index.html."],
-    ["Proses pengerjaan","Menyusun struktur halaman, mendesain tema, lalu menambah fitur interaktif."],
-    ["Fitur utama","Dark/light mode, navbar responsif, filter proyek, animasi scroll, dan embed game Scratch."],
-    ["Tantangan","[Mendesain web agar kelihatan menarik, memperbaiki apabila ada kodingan yang eror.]"],
-    ["Pembelajaran","Memahami struktur halaman, styling responsif, dan manipulasi elemen dengan JavaScript."]
-  ]}
+  id:{
+    abc:{name:"Ayo Mengenal Huruf ABC", data:[
+      ["Latar belakang","Huruf alfabet adalah dasar belajar membaca. Proyek ini dibuat untuk mencoba membuat media belajar yang menyenangkan."],
+      ["Tujuan","Membantu pengguna, terutama anak-anak, mengenal huruf ABC melalui permainan interaktif."],
+      ["Teknologi","Scratch (platform pemrograman visual berbasis blok)."],
+      ["Proses pengerjaan","Merancang ide, menyiapkan tampilan, menyusun blok program, lalu menguji dan memperbaiki game."],
+      ["Fitur utama","Game interaktif yang bisa dimainkan langsung di website lewat embed Scratch."],
+      ["Tantangan","Menyusun variabel, memperbaiki pergantian costume, dan membuat tombol mute/unmute."],
+      ["Pembelajaran","Belajar alur logika program, event, dan pentingnya menguji proyek berulang kali."],
+      ["Kontribusi pembuat","Nova Ridho Emeraldy."]
+    ]},
+    portfolio:{name:"Personal Portfolio Website", data:[
+      ["Latar belakang","Butuh tempat untuk memperkenalkan diri dan mengumpulkan karya selama belajar di PPLG."],
+      ["Tujuan","Menampilkan profil, kemampuan, proyek, dan perjalanan belajar dalam satu website."],
+      ["Teknologi","HTML, CSS, dan JavaScript murni dalam satu file index.html."],
+      ["Proses pengerjaan","Menyusun struktur halaman, mendesain tema, lalu menambah fitur interaktif."],
+      ["Fitur utama","Dark/light mode, navbar responsif, filter proyek, animasi scroll, dan embed game Scratch."],
+      ["Tantangan","Mendesain web agar menarik dan memperbaiki kesalahan kode."],
+      ["Pembelajaran","Memahami struktur halaman, styling responsif, dan manipulasi elemen dengan JavaScript."]
+    ]}
+  },
+  en:{
+    abc:{name:"Let's Learn the ABCs", data:[
+      ["Background","The alphabet is the foundation of reading. This project creates a fun learning medium."],
+      ["Goal","Help users, especially children, recognize the ABC letters through an interactive game."],
+      ["Technology","Scratch (a block-based visual programming platform)."],
+      ["Development process","Designed the idea and interface, assembled the blocks, then tested and improved the game."],
+      ["Main features","An interactive game that can be played directly on this website through a Scratch embed."],
+      ["Challenges","Organizing variables, fixing costume changes, and building mute/unmute controls."],
+      ["What I learned","Program logic, events, and the importance of repeatedly testing projects."],
+      ["Creator","Nova Ridho Emeraldy."]
+    ]},
+    portfolio:{name:"Personal Portfolio Website", data:[
+      ["Background","A place was needed to introduce myself and collect my work while studying PPLG."],
+      ["Goal","Present my profile, skills, projects, and learning journey on one website."],
+      ["Technology","Plain HTML, CSS, and JavaScript in a single index.html file."],
+      ["Development process","Structured the page, designed the theme, and added interactive features."],
+      ["Main features","Dark/light mode, responsive navbar, project filters, scroll animation, and a Scratch embed."],
+      ["Challenges","Creating an attractive design and fixing code errors."],
+      ["What I learned","Understanding page structure, responsive styling, and DOM manipulation with JavaScript."]
+    ]}
+  }
 };
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+const I18N = {
+  id:{
+    navHome:"Beranda", navAbout:"Tentang", navSkills:"Kemampuan", navProjects:"Proyek",
+    navDetails:"Detail", navEducation:"Pendidikan", navJourney:"Perjalanan", navContact:"Kontak",
+    themeAria:"Ganti tema", menuAria:"Buka menu", langAria:"Ganti ke bahasa Inggris",
+    badge:"Siswa Kelas X PPLG · SMKN 2 Banjarmasin",
+    heroText:"Halo! Saya siswa PPLG yang sedang belajar membangun website dan game dari nol. Di sini saya mendokumentasikan proses belajar dan karya-karya saya.",
+    exploreProjects:"Lihat Proyek", contactMe:"Hubungi Saya",
+    aboutTitle:"Tentang Saya",
+    about1:"Saya Nova Ridho Emeraldy, siswa kelas X jurusan Pengembangan Perangkat Lunak dan Gim di SMKN 2 Banjarmasin. Saya suka melihat ide berubah menjadi sesuatu yang bisa dicoba orang lain, entah itu halaman web atau game sederhana.",
+    about2:"Saat ini saya masih di tahap belajar dasar: menulis kode, membuat kesalahan, lalu memperbaikinya. Saya tertarik pada web development dan game development, dan ingin tumbuh menjadi junior programmer yang rapi dan mau terus belajar.",
+    about3:"Tujuan saya sederhana: membuat proyek yang makin hari makin baik, dan belajar bekerja sama dengan tim.",
+    factName:"Nama", factStatus:"Status", factStatusValue:"Siswa kelas X PPLG",
+    factSchool:"Sekolah", factInterest:"Minat", factInterestValue:"Web, Game, Junior Programmer",
+    factLearning:"Sedang belajar",
+    projectsTitle:"Proyek Saya", projectsSub:"Karya yang sudah saya buat selama belajar di PPLG.",
+    filterAria:"Filter proyek", filterAll:"Semua", filterGame:"Game", filterWeb:"Web", filterOther:"Lainnya",
+    abcTitle:"Ayo Mengenal Huruf ABC",
+    abcDescription:"Game edukasi interaktif untuk mengenal huruf alfabet. Mainkan langsung di sini.",
+    viewDetail:"Lihat Detail", openScratch:"Buka di Scratch",
+    portfolioDescription:"Website yang sedang Anda lihat ini: tempat memperkenalkan diri dan mendokumentasikan karya.",
+    nextSlot:"Slot proyek berikutnya", comingSoon:"Segera Hadir",
+    comingSoonText:"Tempat untuk proyek selanjutnya. Akan diisi setelah proyek selesai dibuat.",
+    detailsSub:"Pilih proyek untuk membaca proses di baliknya.",
+    educationProgram:"Program Keahlian Pengembangan Perangkat Lunak dan Gim (PPLG)", gradeTen:"Siswa Kelas X",
+    journeyTitle:"Perjalanan Belajar Saya", journeySub:"Perjalanan belajar saya selama kelas X.",
+    step1:"Tahap 1", step1Title:"Mengenal dunia PPLG", step1Text:"Belajar dasar logika pemrograman dan cara berpikir komputasional.",
+    step2:"Tahap 2", step2Title:"Belajar lewat Scratch", step2Text:"Latihan membuat alur program dengan blok, lalu membuat game Ayo Mengenal Huruf ABC.",
+    step3:"Tahap 3", step3Title:"Dasar web: HTML, CSS, JavaScript", step3Text:"Latihan membuat struktur halaman, mengatur tampilan, dan menambah interaksi.",
+    step4:"Tahap 4", step4Title:"Membuat portfolio pribadi", step4Text:"Menggabungkan semua yang dipelajari ke dalam satu website.",
+    contactText:"Mau berdiskusi, memberi saran, atau sekadar menyapa? Hubungi saya lewat tombol di bawah.",
+    copyright:"© 2026 Nova Ridho Emeraldy. Hak cipta dilindungi.", toTop:"Kembali ke atas ↑",
+    scratchTitle:"Ayo Mengenal Huruf ABC (Scratch)", avatarAlt:"Foto Nova Ridho Emeraldy",
+    roles:["Programmer Junior","Pengembang Web","Pengembang Game"]
+  },
+  en:{
+    navHome:"Home", navAbout:"About", navSkills:"Skills", navProjects:"Projects",
+    navDetails:"Details", navEducation:"Education", navJourney:"Journey", navContact:"Contact",
+    themeAria:"Switch theme", menuAria:"Open menu", langAria:"Switch to Indonesian",
+    badge:"Grade 10 PPLG Student · SMKN 2 Banjarmasin",
+    heroText:"Hi! I am a PPLG student learning to build websites and games from scratch. Here, I document my learning process and projects.",
+    exploreProjects:"Explore Projects", contactMe:"Contact Me",
+    aboutTitle:"About Me",
+    about1:"I am Nova Ridho Emeraldy, a Grade 10 student in Software and Game Development at SMKN 2 Banjarmasin. I enjoy turning ideas into things other people can try, whether it is a web page or a simple game.",
+    about2:"I am currently learning the fundamentals: writing code, making mistakes, and fixing them. I am interested in web and game development and want to grow into a tidy junior programmer who keeps learning.",
+    about3:"My goal is simple: make my projects better every day and learn how to work in a team.",
+    factName:"Name", factStatus:"Status", factStatusValue:"Grade 10 PPLG Student",
+    factSchool:"School", factInterest:"Interests", factInterestValue:"Web, Games, Junior Programming",
+    factLearning:"Currently learning",
+    projectsTitle:"My Projects", projectsSub:"Projects I have made while studying PPLG.",
+    filterAria:"Project filter", filterAll:"All", filterGame:"Game", filterWeb:"Web", filterOther:"Other",
+    abcTitle:"Let's Learn the ABCs",
+    abcDescription:"An interactive educational game for learning the alphabet. Play it directly here.",
+    viewDetail:"View Details", openScratch:"Open in Scratch",
+    portfolioDescription:"The website you are viewing now: a place to introduce myself and document my work.",
+    nextSlot:"Next project slot", comingSoon:"Coming Soon",
+    comingSoonText:"A place for my next project. It will be filled after the project is complete.",
+    detailsSub:"Choose a project to read about the process behind it.",
+    educationProgram:"Software and Game Development Program (PPLG)", gradeTen:"Grade 10 Student",
+    journeyTitle:"My Learning Journey", journeySub:"My learning journey during Grade 10.",
+    step1:"Stage 1", step1Title:"Discovering PPLG", step1Text:"Learning the basics of programming logic and computational thinking.",
+    step2:"Stage 2", step2Title:"Learning with Scratch", step2Text:"Practicing program flows with blocks, then creating the ABC learning game.",
+    step3:"Stage 3", step3Title:"Web basics: HTML, CSS, JavaScript", step3Text:"Practicing page structure, visual layout, and adding interactions.",
+    step4:"Stage 4", step4Title:"Building a personal portfolio", step4Text:"Combining everything I learned into one website.",
+    contactText:"Want to discuss a topic, share advice, or just say hello? Contact me using the buttons below.",
+    copyright:"© 2026 Nova Ridho Emeraldy. All rights reserved.", toTop:"Back to top ↑",
+    scratchTitle:"Let's Learn the ABCs (Scratch)", avatarAlt:"Portrait of Nova Ridho Emeraldy",
+    roles:["Junior Programmer","Web Developer","Game Developer"]
+  }
+};
+
+let currentLang = "id";
 
 /* Toast kecil untuk pemberitahuan */
 function toast(msg){
@@ -395,6 +503,44 @@ let saved = null; try{ saved = localStorage.getItem("theme"); }catch(e){}
 setTheme(saved || "dark");
 themeBtn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
+const langBtn = $("#langBtn");
+function renderSkills(){
+  $("#skillGrid").innerHTML = SKILLS[currentLang].map(s => `
+    <div class="card skill reveal">
+      <h3>${s.n}<em>${s.l}</em></h3><small>${s.d}</small>
+      <div class="bar" role="progressbar" aria-valuenow="${s.lv}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.n}"><i data-w="${s.lv}"></i></div>
+    </div>`).join("");
+  $$("#skillGrid .reveal").forEach(el => io.observe(el));
+}
+function renderDetailTabs(){
+  $("#tabs").innerHTML = Object.entries(DETAILS[currentLang]).map(([k, v]) => `<button data-key="${k}">${v.name}</button>`).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => showDetail(b.dataset.key));
+  showDetail($("#tabs button")?.dataset.key || "abc");
+}
+function setLanguage(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = lang === "id"
+    ? "Nova Ridho Emeraldy | Portfolio Siswa PPLG"
+    : "Nova Ridho Emeraldy | PPLG Student Portfolio";
+  $$("[data-i18n]").forEach(el => {
+    const value = I18N[lang][el.dataset.i18n];
+    if(value) el.textContent = value;
+  });
+  $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", I18N[lang][el.dataset.i18nAria]));
+  $("#scratchFrame").title = I18N[lang].scratchTitle;
+  $("#avatarImage").alt = I18N[lang].avatarAlt;
+  langBtn.textContent = lang === "id" ? "EN" : "ID";
+  langBtn.setAttribute("aria-label", I18N[lang].langAria);
+  roles = I18N[lang].roles;
+  ri = 0; ci = 0; del = false;
+  renderSkills();
+  renderDetailTabs();
+  try{ localStorage.setItem("lang", lang); }catch(e){}
+}
+let savedLang = null; try{ savedLang = localStorage.getItem("lang"); }catch(e){}
+langBtn.onclick = () => setLanguage(currentLang === "id" ? "en" : "id");
+
 /* ===== Hamburger menu ===== */
 const burger = $("#burger"), menu = $("#links");
 function closeMenu(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.textContent = "☰"; }
@@ -405,7 +551,7 @@ burger.onclick = () => {
 $$("#links a").forEach(a => a.addEventListener("click", closeMenu));
 
 /* ===== Efek mengetik di Home ===== */
-const roles = ["Junior Programmer", "Web Developer", "Game Developer "];
+let roles = ["Junior Programmer", "Web Developer", "Game Developer "];
 let ri = 0, ci = 0, del = false;
 (function type(){
   const w = roles[ri], el = $("#typed");
@@ -414,13 +560,6 @@ let ri = 0, ci = 0, del = false;
   if(del && --ci === 0){ del = false; ri = (ri + 1) % roles.length; }
   setTimeout(type, del ? 35 : 75);
 })();
-
-/* ===== Render skills ===== */
-$("#skillGrid").innerHTML = SKILLS.map(s => `
-  <div class="card skill reveal">
-    <h3>${s.n}<em>${s.l}</em></h3><small>${s.d}</small>
-    <div class="bar" role="progressbar" aria-valuenow="${s.lv}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.n}"><i data-w="${s.lv}"></i></div>
-  </div>`).join("");
 
 /* ===== Filter proyek ===== */
 $$(".filters button").forEach(b => b.onclick = () => {
@@ -434,19 +573,16 @@ $$(".filters button").forEach(b => b.onclick = () => {
 
 /* ===== Detail proyek (tab) ===== */
 function showDetail(key){
-  const d = DETAILS[key];
+  const d = DETAILS[currentLang][key];
   $$("#tabs button").forEach(t => t.classList.toggle("active", t.dataset.key === key));
   const g = $("#detailGrid");
   g.innerHTML = d.data.map(([h, t]) => `<div class="card detail"><h3>${h}</h3><p>${t}</p></div>`).join("");
   g.classList.remove("fade"); void g.offsetWidth; g.classList.add("fade");
 }
-$("#tabs").innerHTML = Object.entries(DETAILS).map(([k, v]) => `<button data-key="${k}">${v.name}</button>`).join("");
-$$("#tabs button").forEach(b => b.onclick = () => showDetail(b.dataset.key));
 $$("[data-detail]").forEach(b => b.onclick = () => {
   showDetail(b.dataset.detail);
   $("#details").scrollIntoView({behavior:"smooth"});
 });
-showDetail("abc");
 
 /* ===== Tombol kontak (placeholder jika belum diisi) ===== */
 function bindLink(id, url, name, isMail){
@@ -473,6 +609,8 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   io.unobserve(e.target);
 }), {threshold:.15});
 $$(".reveal").forEach(el => io.observe(el));
+
+setLanguage(savedLang === "en" ? "en" : "id");
 
 /* ===== Highlight menu aktif saat scroll ===== */
 const secs = $$("main section"), navLinks = $$("#links a");
