@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Nova Ridho Emeraldy</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080b14;
+    --card: #111827;
+    --blue: #00bfff;
+    --text: #f5f7ff;
+    --muted: #9ba8bd;
+    --border: #ffffff15;
+}
+
+body.light {
+    --bg: #f2f6fc;
+    --card: #ffffff;
+    --blue: #007eae;
+    --text: #172033;
+    --muted: #586579;
+    --border: #00000015;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    transition: .3s;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #003e6522, transparent 40%),
+        radial-gradient(circle at 80% 80%, #34206b22, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    color: var(--blue);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.menu-btn, .theme-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 21px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    padding: 130px 8% 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 680px;
+    animation: slideIn 1s ease;
+}
+
+.tag {
+    color: var(--blue);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--blue);
+    text-shadow: 0 0 25px #00bfff55;
+}
+
+.hero h2 {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 22px 0 30px;
+    line-height: 1.9;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: .3s;
+    display: inline-block;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+    font-weight: 600;
+}
+
+.primary:hover {
+    box-shadow: 0 0 25px #00bfff66;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.secondary:hover {
+    background: #00bfff15;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    width: 280px;
+    height: 280px;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #00bfff22, transparent 70%);
+    box-shadow: 0 0 50px #00bfff22;
+    animation: float 4s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+.hero-image span {
+    font-size: 95px;
+}
+
+/* SECTION UMUM */
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-text {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.about-text p + p {
+    margin-top: 18px;
+}
+
+.about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.about-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-5px);
+}
+
+.about-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SKILLS */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.skill {
+    background: var(--card);
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.skill .icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.skill p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* PROJECTS */
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid var(--blue);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--blue);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--blue);
+    color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.project {
+    background: var(--card);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.project-img {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0b2441, #17112e);
+    font-size: 65px;
+}
+
+.project iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    display: block;
+    background: #000;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.project-info .project-meta {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.project.hidden {
+    display: none;
+}
+
+/* DETAIL PROJECT */
+.detail-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    line-height: 1.9;
+}
+
+.detail-box h3 {
+    color: var(--blue);
+    margin: 18px 0 5px;
+}
+
+.detail-box p {
+    color: var(--muted);
+}
+
+/* EDUCATION */
+.education-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.education-icon {
+    font-size: 45px;
+}
+
+.education-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* LEARNING JOURNEY */
+.timeline {
+    border-left: 2px solid var(--blue);
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.timeline-item h3 {
+    font-size: 17px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 5px;
+}
+
+/* CONTACT */
+.contact-box {
+    text-align: center;
+    background: var(--card);
+    padding: 45px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* ANIMASI */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav {
+        padding: 16px 6%;
+    }
+
+    nav ul {
+        position: absolute;
+        top: 68px;
+        right: 6%;
+        background: var(--card);
+        flex-direction: column;
+        padding: 22px;
+        border-radius: 12px;
+        display: none;
+        border: 1px solid var(--border);
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-right {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+        padding-top: 120px;
+    }
+
+    .hero-image {
+        width: 210px;
+        height: 210px;
+    }
+
+    .hero-image span {
+        font-size: 70px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .project iframe {
+        height: 280px;
+    }
+
+    .education-card {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">PORTFOLIO.</div>
+
+    <div class="nav-right">
+        <ul id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="theme-btn" id="themeBtn" aria-label="Ganti tema">☀️</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+        <h1>
+            Halo, Saya <span>Nova Ridho Emeraldy</span>
+        </h1>
+
+        <h2>Siswa Kelas X | Junior Programmer</h2>
+
+        <p>
+            Saya merupakan siswa kelas X SMKN 2 Banjarmasin
+            dari jurusan Pengembangan Perangkat Lunak dan Gim (PPLG).
+            Saya tertarik dengan dunia programming, teknologi,
+            dan pengembangan game. Saat ini saya sedang belajar
+            dan mengembangkan kemampuan melalui berbagai proyek sederhana.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Lihat Proyek</a>
+            <a href="#contact" class="btn secondary">Hubungi Saya</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <span>👨‍💻</span>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about">
+        <div class="about-text">
+            <p>
+                Halo! Saya adalah seorang pelajar kelas X
+                yang sedang mempelajari pengembangan perangkat lunak
+                dan gim di SMKN 2 Banjarmasin.
+            </p>
+
+            <p>
+                Saya memiliki ketertarikan terhadap web development,
+                game development, dan teknologi. Saya senang mencoba
+                hal baru, memecahkan masalah, serta membuat sesuatu
+                melalui proses belajar dan berkreasi.
+            </p>
+
+            <p>
+                Saya percaya bahwa kemampuan dapat terus berkembang
+                selama kita mau belajar, berlatih, dan tidak mudah menyerah.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>My Goal</h3>
+            <p>
+                Mengembangkan kemampuan programming sejak kelas X,
+                membuat lebih banyak proyek, memahami teknologi,
+                dan mempersiapkan diri untuk menjadi seorang
+                software developer di masa depan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <div class="icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Dasar</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Dasar</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Dasar</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">🐍</div>
+            <h3>Python</h3>
+            <p>Dasar</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">🎮</div>
+            <h3>Scratch</h3>
+            <p>Dasar</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">💡</div>
+            <h3>Problem Solving</h3>
+            <p>Terus berkembang</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">🤝</div>
+            <h3>Kerja Sama</h3>
+            <p>Nonteknis</p>
+        </div>
+
+        <div class="skill">
+            <div class="icon">⏰</div>
+            <h3>Manajemen Waktu</h3>
+            <p>Sedang dikembangkan</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p style="color:var(--muted); margin-bottom:25px; line-height:1.8;">
+        Berikut beberapa karya dan latihan yang saya kerjakan
+        selama proses belajar di jurusan PPLG.
+    </p>
+
+    <!-- FILTER -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="game">Game</button>
+        <button class="filter-btn" data-filter="web">Website</button>
+        <button class="filter-btn" data-filter="other">Lainnya</button>
+    </div>
+
+    <div class="projects-grid">
+
+        <!-- PROJECT 1 -->
+        <div class="project" data-category="game">
+            <iframe
+                src="https://scratch.mit.edu/projects/1445228595/embed"
+                allowtransparency="true"
+                allowfullscreen>
+            </iframe>
+
+            <div class="project-info">
+                <h3>Ayo Mengenal Huruf ABC</h3>
+
+                <p>
+                    Game edukasi yang dibuat menggunakan Scratch
+                    untuk membantu pemain mengenal huruf abjad
+                    melalui permainan interaktif.
+                </p>
+
+                <p class="project-meta">
+                    Teknologi: Scratch
+                </p>
+
+                <a
+                    href="https://scratch.mit.edu/projects/1445228595/"
+                    target="_blank"
+                    class="project-link">
+                    Lihat di Scratch →
+                </a>
+            </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project" data-category="web">
+            <div class="project-img">🌐</div>
+
+            <div class="project-info">
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    Website portofolio pribadi untuk memperkenalkan
+                    diri, menampilkan kemampuan, dan mendokumentasikan
+                    karya selama belajar di PPLG.
+                </p>
+
+                <p class="project-meta">
+                    Teknologi: HTML, CSS, JavaScript
+                </p>
+
+                <a href="#home" class="project-link">
+                    Website yang sedang dilihat →
+                </a>
+            </div>
+        </div>
+
+        <!-- PROJECT 3: PLACEHOLDER -->
+        <div class="project" data-category="other">
+            <div class="project-img">💡</div>
+
+            <div class="project-info">
+                <h3>Proyek Selanjutnya</h3>
+
+                <p>
+                    Tempat untuk menampilkan karya berikutnya
+                    yang akan saya buat selama proses belajar
+                    dan mengembangkan kemampuan.
+                </p>
+
+                <p class="project-meta">
+                    Status: Belum dibuat
+                </p>
+
+                <a href="#contact" class="project-link">
+                    Segera hadir →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DETAIL PROJECT -->
+<section id="detail" class="reveal">
+    <h2 class="section-title">Project <span>Details</span></h2>
+
+    <div class="detail-box">
+        <h3>Ayo Mengenal Huruf ABC</h3>
+
+        <p>
+            <b>Latar Belakang:</b><br>
+            Proyek ini dibuat sebagai media pembelajaran sederhana
+            untuk mengenalkan huruf abjad dengan cara yang lebih interaktif.
+        </p>
+
+        <h3>Tujuan</h3>
+        <p>
+            Membuat permainan edukasi yang dapat membantu pemain
+            mengenali huruf dan memilih jawaban yang tepat.
+        </p>
+
+        <h3>Teknologi</h3>
+        <p>
+            Scratch sebagai platform pembuatan game.
+        </p>
+
+        <h3>Peran Saya</h3>
+        <p>
+            Mengembangkan game, menyusun pertanyaan, mengatur
+            pilihan jawaban, membuat sistem skor, serta mengatur
+            tampilan dan suara permainan.
+        </p>
+
+        <h3>Fitur Utama</h3>
+        <p>
+            Pertanyaan huruf, pilihan jawaban, sistem skor,
+            efek suara, tombol mute, dan animasi pada bagian akhir game.
+        </p>
+
+        <h3>Pembelajaran</h3>
+        <p>
+            Melalui proyek ini saya belajar mengenai logika pemrograman,
+            penggunaan variabel, kondisi, broadcast, dan pengaturan
+            interaksi antar-sprite di Scratch.
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="education-card">
+        <div class="education-icon">🎓</div>
+
+        <div>
+            <h3>SMKN 2 Banjarmasin</h3>
+            <p>Program Keahlian: Pengembangan Perangkat Lunak dan Gim (PPLG)</p>
+            <p>Status: Siswa Kelas X</p>
+        </div>
+    </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section id="journey" class="reveal">
+    <h2 class="section-title">My Learning <span>Journey</span></h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Mengenal Dunia PPLG</h3>
+            <p>
+                Mulai mengenal bidang pengembangan perangkat lunak,
+                teknologi, dan dasar-dasar pemrograman.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Belajar Pemrograman Dasar</h3>
+            <p>
+                Mempelajari HTML, CSS, JavaScript, Python,
+                serta logika pemrograman.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Membuat Proyek Pertama</h3>
+            <p>
+                Mencoba membuat game sederhana menggunakan Scratch
+                sebagai latihan menerapkan logika dan kreativitas.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Terus Berkembang</h3>
+            <p>
+                Berlatih membuat proyek baru, memperbaiki kesalahan,
+                dan mempelajari teknologi yang belum dikuasai.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <div class="contact-box">
+        <h3>Let's Connect!</h3>
+
+        <p>
+            Terima kasih sudah mengunjungi portofolio saya.
+            Jika ingin melihat karya atau terhubung dengan saya,
+            silakan kunjungi media sosial berikut.
+        </p>
+
+        <a
+            href="https://www.instagram.com/nopamausukses?cnvx=MTFxbG9vMDB4emd0dw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn secondary">
+            Instagram
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Nova Ridho Emeraldy | Personal Portfolio</p>
+    <p style="margin-top:7px;">Dibuat dengan HTML, CSS, dan JavaScript.</p>
+    <p style="margin-top:7px;">
+        <a href="#home" style="color:var(--blue);">Kembali ke atas ↑</a>
+    </p>
+</footer>
+
+<script>
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navMenu = document.getElementById("navMenu");
+
+menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+});
+
+navMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("show");
+    });
+});
+
+// DARK / LIGHT MODE
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    if (document.body.classList.contains("light")) {
+        themeBtn.textContent = "🌙";
+    } else {
+        themeBtn.textContent = "☀️";
+    }
+});
+
+// FILTER PROJECT
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projects = document.querySelectorAll(".project");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        projects.forEach(project => {
+            if (
+                filter === "all" ||
+                project.dataset.category === filter
+            ) {
+                project.classList.remove("hidden");
+            } else {
+                project.classList.add("hidden");
+            }
+        });
+    });
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
