@@ -11,38 +11,27 @@
 <style>
 /* ===== 1. TOKEN WARNA & DASAR ===== */
 :root{
-  --bg:#080b14; --card:#111827; --accent:#22c55e; --text:#f5f7ff; --muted:#9ba8bd;
-  --line:rgba(34,197,94,.18); --glow:0 0 22px rgba(34,197,94,.35);
-  --nav:rgba(8,11,20,.85);
+  --bg:#05080d; --card:#111820; --accent:#00ff66; --text:#f5f7ff; --muted:#9ba8bd;
+  --line:rgba(0,255,102,.18); --glow:0 0 22px rgba(0,255,102,.3);
+  --nav:rgba(5,8,13,.88);
 }
 [data-theme="light"]{
   --bg:#eef8f1; --card:#ffffff; --accent:#15803d; --text:#0b1424; --muted:#52627a;
   --line:rgba(21,128,61,.25); --glow:0 0 18px rgba(21,128,61,.25); --nav:rgba(238,248,241,.88);
 }
-[data-theme="light"] body{
-  background-image:
-    radial-gradient(circle at 12% 18%,rgba(21,128,61,.12),transparent 24rem),
-    radial-gradient(circle at 88% 72%,rgba(14,165,233,.08),transparent 28rem),
-    linear-gradient(rgba(21,128,61,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(21,128,61,.035) 1px,transparent 1px);
-}
+[data-theme="light"] #cyber-bg{opacity:.14}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{
   font-family:'Poppins',sans-serif;
   background-color:var(--bg);
-  background-image:
-    radial-gradient(circle at 12% 18%,rgba(34,197,94,.10),transparent 24rem),
-    radial-gradient(circle at 88% 72%,rgba(56,189,248,.07),transparent 28rem),
-    linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
-  background-size:auto,auto,32px 32px,32px 32px;
   color:var(--text);
   line-height:1.7;
   overflow-x:hidden;
   transition:background .4s,color .4s;
-  background-attachment:fixed;
 }
+#cyber-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+main,footer{position:relative;z-index:1}
 img,svg,iframe{max-width:100%}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -72,7 +61,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 
 /* ===== 4. HOME ===== */
 #home{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative}
-#home::before{content:"";position:absolute;width:520px;height:520px;max-width:100%;right:-6%;top:12%;background:radial-gradient(circle,rgba(34,197,94,.2),transparent 65%);pointer-events:none}
+#home::before{content:"";position:absolute;width:520px;height:520px;max-width:100%;right:-6%;top:12%;background:radial-gradient(circle,rgba(0,255,102,.12),transparent 65%);pointer-events:none}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .badge{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.82rem;margin-bottom:18px;background:var(--card)}
 .hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5.5vw,3.5rem);margin-bottom:14px}
@@ -82,7 +71,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav);backdrop
 .hero p{color:var(--muted);max-width:520px;margin-bottom:28px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .avatar{display:grid;place-items:center}
-.avatar img{width:min(340px,80%);aspect-ratio:1;object-fit:cover;border:4px solid var(--accent);border-radius:50%;filter:drop-shadow(0 0 28px rgba(34,197,94,.4));animation:float 5s ease-in-out infinite}
+.avatar img{width:min(340px,80%);aspect-ratio:1;object-fit:cover;border:4px solid var(--accent);border-radius:50%;filter:drop-shadow(0 0 28px rgba(0,255,102,.32));animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px)}}
 
 /* ===== 5. ABOUT ===== */
@@ -168,10 +157,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   section{padding:64px 0}
 }
 @media(max-width:420px){.projects{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}#cyber-bg{opacity:.4}}
 </style>
 </head>
 <body>
+
+<canvas id="cyber-bg" aria-hidden="true"></canvas>
 
 <!-- ===== NAVBAR ===== -->
 <header>
@@ -643,6 +634,158 @@ window.addEventListener("scroll", () => {
   secs.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
   navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
 }, {passive:true});
+
+/* ===== Animated cyberpunk background ===== */
+(() => {
+  const canvas = $("#cyber-bg"), ctx = canvas.getContext("2d");
+  if(!ctx) return;
+
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789{}[]<>/+-=*";
+  const snippets = [
+    "<html> </>", "const app = () => {}", "display: grid;",
+    "def create_game():", "0101 1010 0011", "npm run build",
+    "function render() {}", "color: #00ff66;"
+  ];
+  let width = 0, height = 0, columns = [], codeBits = [], particles = [];
+  let pointer = {x:-1000,y:-1000,active:false}, frameId = 0, lastParticle = 0;
+  const isSmallScreen = () => window.innerWidth < 700;
+  const random = (min,max) => min + Math.random() * (max - min);
+
+  function resize(){
+    const ratio = Math.min(window.devicePixelRatio || 1, isSmallScreen() ? 1.2 : 1.5);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const gap = isSmallScreen() ? 34 : 27;
+    columns = Array.from({length:Math.ceil(width / gap)},(_,i) => ({
+      x:i * gap, y:random(-height,0), speed:random(0.45,1.35), length:Math.floor(random(4,9))
+    }));
+    codeBits = Array.from({length:isSmallScreen() ? 5 : 9},() => ({
+      text:snippets[Math.floor(Math.random() * snippets.length)],
+      x:random(0,width), y:random(0,height), speed:random(0.08,0.24),
+      alpha:random(0.07,0.16), hue:Math.random() > .5 ? "#00eaff" : "#00ff66"
+    }));
+    drawScene(0,false);
+  }
+
+  function drawGrid(time){
+    const horizon = height * .59;
+    ctx.lineWidth = 1;
+    for(let i = -10; i <= 10; i++){
+      const bottomX = width / 2 + i * (width / 10);
+      ctx.strokeStyle = "rgba(0,234,255,.10)";
+      ctx.beginPath(); ctx.moveTo(width / 2,horizon); ctx.lineTo(bottomX,height); ctx.stroke();
+    }
+    for(let i = 1; i <= 12; i++){
+      const t = i / 12, y = horizon + (height - horizon) * t * t;
+      const shimmer = Math.max(0,1 - Math.abs(y - (horizon + (height-horizon) * (.5 + .5 * Math.sin(time * .00025)))) / 18);
+      ctx.strokeStyle = `rgba(0,234,255,${.055 + shimmer * .11})`;
+      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(width,y); ctx.stroke();
+    }
+  }
+
+  function drawScene(time, animate){
+    if(animate){
+      ctx.fillStyle = "rgba(5,8,13,.18)";
+      ctx.fillRect(0,0,width,height);
+    }else{
+      ctx.clearRect(0,0,width,height);
+    }
+
+    drawGrid(time);
+
+    ctx.font = "13px Consolas, monospace";
+    codeBits.forEach(bit => {
+      ctx.fillStyle = bit.hue;
+      ctx.globalAlpha = bit.alpha;
+      ctx.shadowColor = bit.hue;
+      ctx.shadowBlur = 7;
+      ctx.fillText(bit.text,bit.x,bit.y);
+      if(animate){
+        bit.y += bit.speed;
+        if(bit.y > height + 24){ bit.y = -24; bit.x = random(0,width); }
+      }
+    });
+
+    ctx.font = "14px Consolas, monospace";
+    columns.forEach(column => {
+      for(let i = 0; i < column.length; i++){
+        const y = column.y - i * 17;
+        if(y < 0 || y > height) continue;
+        ctx.globalAlpha = i === 0 ? .68 : Math.max(.07,.28 - i * .028);
+        ctx.fillStyle = i === 0 ? "#00ff66" : i % 3 === 0 ? "#0077ff" : "#00eaff";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = i === 0 ? 9 : 0;
+        ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)],column.x,y);
+      }
+      if(animate){
+        column.y += column.speed;
+        if(column.y - column.length * 17 > height){
+          column.y = random(-height * .4,0);
+          column.speed = random(.45,1.35);
+        }
+      }
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      ctx.globalAlpha = p.life / p.maxLife;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI * 2); ctx.fill();
+      if(animate){ p.x += p.vx; p.y += p.vy; p.life--; }
+    });
+
+    if(pointer.active){
+      const glow = ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,190);
+      glow.addColorStop(0,"rgba(0,234,255,.10)");
+      glow.addColorStop(.45,"rgba(0,119,255,.035)");
+      glow.addColorStop(1,"rgba(0,119,255,0)");
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = glow;
+      ctx.fillRect(pointer.x - 190,pointer.y - 190,380,380);
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
+
+  function animate(time){
+    frameId = 0;
+    if(document.hidden) return;
+    const moving = !motionPreference.matches;
+    drawScene(time,moving);
+    if(moving) frameId = requestAnimationFrame(animate);
+  }
+  function start(){ if(!frameId && !document.hidden) frameId = requestAnimationFrame(animate); }
+
+  window.addEventListener("resize",resize,{passive:true});
+  window.addEventListener("pointermove",event => {
+    pointer = {x:event.clientX,y:event.clientY,active:true};
+    if(!motionPreference.matches && performance.now() - lastParticle > 45){
+      lastParticle = performance.now();
+      const count = isSmallScreen() ? 1 : 2;
+      for(let i = 0; i < count && particles.length < (isSmallScreen() ? 12 : 24); i++){
+        const color = Math.random() > .5 ? "#00eaff" : "#00ff66";
+        particles.push({
+          x:pointer.x + random(-5,5), y:pointer.y + random(-5,5),
+          vx:random(-.45,.45), vy:random(-.65,.2), size:random(1,2.4), life:24, maxLife:24, color
+        });
+      }
+    }
+    if(motionPreference.matches) drawScene(0,false);
+  },{passive:true});
+  document.addEventListener("visibilitychange",() => {
+    if(document.hidden){ cancelAnimationFrame(frameId); frameId = 0; }
+    else start();
+  });
+  if(motionPreference.addEventListener) motionPreference.addEventListener("change",start);
+  else if(motionPreference.addListener) motionPreference.addListener(start);
+
+  resize();
+  start();
+})();
 </script>
 </body>
 </html>
